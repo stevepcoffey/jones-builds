@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the Loop</title>
+<meta name="claude:search" content="A one-page presentation, shown live to a marketing agency, that explains Closing the Loop and Action Factory as a working concept for building-material manufacturers. It covers where sales visibility is lost, how the two parts work, a fictional decking example, what it means for an agency, a link to a clickable software demo and a request for real workflows, with an appendix. Dark and light sections with sans-serif type and interactive diagrams. Also called a pitch page or web deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ /* one visual world: deep slate scenes alternate with paper scenes; serif display, grotesque body; one blue accent, amber reserved for "unverified" */
+  --ink:#0c1519; --ink2:#12202a; --paper:#f2f4f3; --blue:#56b6d6; --blue-deep:#1a6a88; --amber:#d8a546;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#e8eef0;font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.dark{--bg:var(--ink);--fg:#eef3f4;--mute:#93a6ad;--acc:var(--blue);--line:#23343d;--chip:#16262f;--card:#101d24}
+.light{--bg:var(--paper);--fg:#101a1e;--mute:#50626a;--acc:var(--blue-deep);--line:#d3dad9;--chip:#fff;--card:#dfeaef}
+section{background:var(--bg);color:var(--fg);padding:104px 0;scroll-margin-top:56px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.04;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.5vw,56px);max-width:21em} h2 em,h1 em{color:var(--acc);font-style:italic}
+h3{font-size:28px;color:var(--acc);line-height:1.15}
+p{max-width:64ch} .lede{font-size:20px;color:var(--mute);margin-top:22px;max-width:58ch}
+.eye{display:flex;gap:10px;align-items:center;font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:26px}
+.eye::before{content:"";width:11px;height:11px;border:2px solid currentColor;border-radius:50%;border-right-color:transparent;transform:rotate(-35deg)}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500;white-space:nowrap}
+.tag{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.a{color:var(--amber)} .tag.b{color:var(--acc)}
+.note{font-size:14px;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rv.pre{opacity:.3;transform:translateY(16px)} .rv{transition:opacity .7s,transform .7s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dot{display:none}}
+</style>
+</head>
+<body>
+<style>
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:20}
+nav{position:sticky;top:0;z-index:10;background:rgba(12,21,25,.9);backdrop-filter:blur(8px);border-bottom:1px solid #1c2b33}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.brand{font:500 23px/1 var(--display);color:#fff;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:13px;height:13px;border:2.5px solid var(--blue);border-radius:50%;border-right-color:transparent;transform:rotate(-35deg)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;font-size:15px;font-weight:500}
+nav a{color:#dfe7ea;text-decoration:none} nav a:hover{color:var(--blue)}
+@media(max-width:860px){nav ul{display:none}}
+.hero{padding:84px 0 72px;background:radial-gradient(900px 520px at 82% 40%,#17303b 0,transparent 70%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(40px,5.2vw,68px);color:#fff}
+.hero .sub{font:500 23px/1.3 var(--body);color:#fff;margin-top:30px}
+.hero .lede{margin-top:14px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--blue);background:var(--blue);color:#06222c}
+.btn.o{background:none;color:#fff;border-color:#fff}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;padding-top:24px;border-top:1px solid #23343d;font-size:14px;color:#93a6ad}
+.proof b{display:block;color:#fff;font-size:15px;font-weight:600;margin-bottom:3px}
+.ring{width:100%;max-width:520px;justify-self:center}
+.ring text{font-family:var(--body);font-size:15px;fill:#c9d5d9} .ring .c{font-family:var(--display);font-style:italic;font-size:27px;fill:#fff}
+.ring .gapl{fill:var(--amber);font-size:12.5px;font-weight:600;letter-spacing:.1em}
+@keyframes pulse{50%{opacity:.35}} .gap{animation:pulse 2.6s infinite}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.proof{grid-template-columns:1fr}}
+</style>
+<style>
+#scene1 p.big{font:500 clamp(30px,4.4vw,56px)/1.22 var(--display);max-width:21ch;max-width:min(100%,980px);letter-spacing:-.01em}
+#scene1 .w{transition:color .25s} #scene1.js .w{color:#c5cccb} #scene1.js .w.on{color:var(--fg)}
+</style>
+<style>
+.h2swap .m{display:none} .messy .h2swap .m{display:inline} .messy .h2swap .s{display:none}
+.tangle{position:relative;margin-top:54px;min-height:360px;align-content:start;display:grid;grid-template-columns:repeat(5,1fr);gap:30px 22px}
+.tangle canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .9s}
+.tangle h3{font-size:25px;margin-bottom:14px;transition:opacity .9s} .messy .tangle h3{opacity:.08}
+.tangle .col{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tangle .chip{position:relative;z-index:1}
+.replay{margin-top:34px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.tangle{grid-template-columns:repeat(2,1fr);min-height:0}}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:84px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.route h3{margin-bottom:12px} .route ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mute)}
+.route li::before{content:"↓ ";color:var(--acc)} .route li:first-child::before{content:"● "}
+.route .gapn{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.route .gapn b{color:var(--amber);font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.breaks{columns:2;column-gap:60px;margin-top:70px;padding:0;list-style:none;counter-reset:b}
+.breaks li{break-inside:avoid;padding:16px 0 16px 54px;border-top:1px solid var(--line);position:relative;counter-increment:b}
+.breaks li::before{content:"0" counter(b);position:absolute;left:0;top:14px;font:500 26px/1 var(--display);color:var(--acc)}
+.breaks b{display:block;font-weight:600} .breaks span{color:var(--mute);font-size:15.5px}
+.sub2{font:500 34px/1.1 var(--display);margin-top:84px}
+@media(max-width:900px){.routes{grid-template-columns:1fr}.breaks{columns:1}}
+</style>
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.two>div{background:var(--card);border-radius:16px;padding:30px}
+.two h3{margin-bottom:10px;color:var(--fg)} .two p{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:76px;position:relative}
+.steps::before{content:"";position:absolute;left:14px;right:14px;top:13px;height:2px;background:var(--acc)}
+.step{background:none;border:0;text-align:left;padding:0 14px 0 0;position:relative}
+.step i{display:block;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);position:relative;transition:background .25s}
+.step[aria-selected=true] i{background:var(--acc)}
+.step small{display:block;margin-top:14px;font:600 12px/1 var(--body);letter-spacing:.18em;color:var(--acc)}
+.step b{display:block;font:500 27px/1.1 var(--display);margin-top:8px;padding-right:10px}
+.step[aria-selected=false] b{color:var(--mute)}
+.panel{margin-top:34px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:28px;min-height:150px}
+.panel dt{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:9px}
+.panel dd{margin:0}
+.back{margin-top:22px;font-size:15px;color:var(--mute)}
+.src{margin-top:30px;border-top:2px solid var(--fg)}
+.src .row{display:grid;grid-template-columns:.8fr 1.2fr 1.4fr;gap:26px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
+.src .row.hd{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:14px 0}
+.src b{font:500 23px/1.15 var(--display)}.src span{color:var(--mute)}.src .hd span{color:var(--acc)}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.grades div{background:var(--card);border-radius:14px;padding:24px}
+.grades .u{background:none;border:1.5px dashed #b98a2e}
+.grades b{font:500 27px/1.1 var(--display);display:block;margin-bottom:8px}.grades span{color:var(--mute);font-size:15.5px}
+@media(max-width:820px){.src .row{grid-template-columns:1fr;gap:4px}.src .row.hd{display:none}.grades{grid-template-columns:1fr}.two,.panel{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:22px}.steps::before{display:none}.step{display:grid;grid-template-columns:40px 1fr;column-gap:8px}.step i{grid-row:span 2}.step small{margin-top:2px}}
+</style>
+<style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:54px}
+.half{border:1px solid var(--line);border-radius:18px;padding:34px;background:var(--card)}
+.half .who{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.half h3{font-size:40px;color:var(--fg);margin-bottom:12px} .half p{color:var(--mute)}
+.half ul{list-style:none;padding:0;margin-top:20px;display:flex;flex-direction:column;gap:9px;font-size:16px}
+.half li{padding-left:22px;position:relative}.half li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--acc)}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:30px}
+.st{background:var(--bg);padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.st .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st b{font:500 25px/1.1 var(--display)} .st span.d{font-size:15px;color:var(--mute)}
+.demo{display:grid;grid-template-columns:330px 1fr;gap:36px;margin-top:34px;align-items:start}
+.ctl h4{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.seg button{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#06222c}
+.count{font:500 54px/1 var(--display);color:#fff}.count small{display:block;font:400 14px/1.4 var(--body);color:var(--mute);margin-top:8px}
+.page{background:var(--paper);color:#101a1e;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.page .chrome{background:#dfe4e3;padding:10px 16px;font-size:12.5px;color:#5c6b70;display:flex;gap:7px;align-items:center}
+.page .chrome i{width:9px;height:9px;border-radius:50%;background:#b9c2c1}
+.page .in{padding:38px 40px 34px}
+.page .k{font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--blue-deep)}
+.page h4{font:500 clamp(30px,3.6vw,44px)/1.06 var(--display);margin:14px 0 12px;text-wrap:balance}
+.page p{color:#4b5c63;font-size:16px}
+.page .go{display:inline-block;margin-top:20px;background:#101a1e;color:#fff;border-radius:999px;padding:11px 22px;font-weight:600;font-size:15px}
+.page .ft{margin-top:26px;padding-top:16px;border-top:1px solid #d3dad9;display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:14px;color:#4b5c63}
+.page .ft b{display:block;font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:6px}
+.buyers{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.buyers div{border-left:2px solid var(--acc);padding:4px 0 4px 22px}
+.buyers b{font:500 27px/1.1 var(--display);display:block;margin-bottom:6px}.buyers span{color:var(--mute)}
+@media(max-width:900px){.split,.demo,.buyers{grid-template-columns:1fr}.stations{grid-template-columns:1fr}}
+</style>
+<style>
+.vs{display:grid;grid-template-columns:1fr 150px 1fr;margin-top:56px;row-gap:16px;align-items:stretch;position:relative}
+.vs::before{content:"";position:absolute;left:50%;top:70px;bottom:20px;width:2px;background:var(--line)}
+.vs .hd{display:flex;gap:14px;align-items:center;margin-bottom:10px}.vs .hd i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:500 24px/1 var(--display);font-style:normal;background:#e4e8e7;color:#7b898e}
+.vs .hd.y i{background:var(--card);color:var(--acc)} .vs .hd b{font:500 25px/1.1 var(--display);display:block}.vs .hd span{font-size:14px;color:var(--mute)}
+.vs .c{border-radius:14px;padding:20px 24px;background:#e6e9e8;color:#56666c;font-size:16px;display:flex;align-items:center}
+.vs .c.y{background:var(--card);color:var(--fg)}
+.vs .t{display:grid;place-items:center;position:relative}.vs .t span{background:var(--bg);border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:5px 11px;font:600 10.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:84px;align-items:end}
+.q2 .old{font:500 30px/1.2 var(--display);color:#8b979b;text-decoration:line-through;text-decoration-thickness:1px}
+.q2 .new{font:500 clamp(32px,4vw,48px)/1.1 var(--display)}
+.q2 small{display:block;font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.pull{margin-top:84px;font:italic 500 clamp(30px,4vw,50px)/1.15 var(--display);color:var(--acc);max-width:20ch}
+@media(max-width:820px){.vs{grid-template-columns:1fr}.vs::before,.vs .sp{display:none}.vs .t{justify-content:start;margin-top:14px}.q2{grid-template-columns:1fr}}
+</style>
+<style>
+.trail{display:grid;grid-template-columns:1fr 1fr 1fr 1.05fr;gap:0;margin-top:54px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.trail>div{padding:26px;border-right:1px solid var(--line);background:var(--card)}
+.trail>div:last-child{border:0;background:var(--acc);color:#06222c}
+.trail small{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:12px}
+.trail>div:last-child small{color:#06222c}
+.trail p{font-size:16px}.trail code{font:500 13px/1 ui-monospace,Menlo,monospace;color:var(--mute);display:block;margin-top:12px}
+.trail .n{font:500 58px/1 var(--display);font-variant-numeric:tabular-nums}
+.fin{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:22px;margin-top:22px}
+.fin div{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.fin b{font:500 34px/1 var(--display);display:block;font-variant-numeric:tabular-nums}.fin span{font-size:14px;color:var(--mute)}
+.fin .x{border-style:dashed;border-color:var(--amber)}.fin .x b{color:var(--amber)}
+.ev{display:grid;grid-template-columns:330px 1fr;gap:40px;margin-top:30px;align-items:start}
+.ev .list{display:flex;flex-direction:column;gap:8px}
+.ev .list button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:500}
+.ev .list button[aria-pressed=true]{border-color:var(--acc);background:#16303b}
+.verdict{border-left:2px solid var(--acc);padding:2px 0 2px 28px;min-height:230px}
+.verdict .v{font:500 clamp(40px,5vw,62px)/1 var(--display);color:#fff;margin:14px 0 16px}
+.verdict p{color:var(--mute);margin-bottom:10px}.verdict p b{color:var(--fg);font-weight:600}
+.eight{display:flex;gap:6px;margin-top:22px}.eight i{width:30px;height:30px;border-radius:6px;background:var(--acc)}
+.eight i.s{background:none;border:2px solid var(--acc)}.eight i.u{background:none;border:2px dashed var(--amber)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}
+.rules b{font:500 26px/1.12 var(--display);display:block;margin-bottom:8px}.rules span{color:var(--mute);font-size:16px}
+@media(max-width:900px){.trail,.fin,.ev,.rules{grid-template-columns:1fr}.trail>div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<style>
+.acts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;position:relative}
+.acts::before{content:"";position:absolute;left:14px;right:0;top:13px;height:2px;background:var(--acc)}
+.act{padding-right:34px}.act i{display:block;width:28px;height:28px;border-radius:50%;background:var(--acc);position:relative}
+.act small{display:flex;gap:10px;align-items:center;margin-top:20px;font:600 12px/1 var(--body);letter-spacing:.18em;color:var(--acc)}
+.act small span{background:var(--acc);color:#fff;border-radius:999px;padding:4px 9px;letter-spacing:.1em}
+.act h3{font-size:44px;color:var(--fg);margin:12px 0 12px}.act p{color:var(--mute);margin-bottom:16px}
+.act .chips{display:flex;flex-wrap:wrap;gap:8px}
+.scope{margin-top:72px;background:#101a1e;color:#eef3f4;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+.scope h3{font-size:40px;color:#fff}.scope p{color:#93a6ad;margin-top:10px}
+.ones{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ones div{border-top:2px solid var(--blue);padding-top:12px;font-size:15px}.ones b{font:500 40px/1 var(--display);display:block;color:var(--blue)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:72px}
+.why b{font:500 25px/1.14 var(--display);display:block;margin-bottom:8px}.why span{color:var(--mute);font-size:15.5px}
+.build{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.build li{background:var(--card);border-radius:14px;padding:24px;counter-increment:s}
+.build li::before{content:counter(s);font:500 44px/1 var(--display);color:var(--acc);display:block;margin-bottom:8px}
+.build b{display:block;font-weight:600;margin-bottom:4px}.build span{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.acts,.scope,.why,.build{grid-template-columns:1fr}.acts::before{display:none}.act{padding:0 0 34px}.ones{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+.ask{font:500 clamp(34px,4.8vw,60px)/1.12 var(--display);max-width:24ch;color:#fff}
+.ask em{color:var(--blue);font-style:italic}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.gets div{border-top:2px solid var(--acc);padding-top:18px}
+.gets b{font:500 28px/1.1 var(--display);display:block;margin-bottom:8px}.gets span{color:var(--mute)}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.ledger>div{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--card)}
+.ledger>div.o{border-style:dashed;border-color:#6d5a2c}
+.ledger h3{font-size:27px;margin-bottom:14px}.ledger .o h3{color:var(--amber)}
+.ledger ul{padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--mute);font-size:16px}
+.guard{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.guard div{background:var(--bg);padding:20px 22px;font-size:15.5px;color:var(--mute)}.guard b{display:block;color:var(--fg);font-weight:600;margin-bottom:3px}
+footer{background:#081014;color:#7d9098;padding:40px 0;font-size:14px;border-top:1px solid #1c2b33}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer p{max-width:70ch}
+@media(max-width:900px){.gets,.ledger,.guard{grid-template-columns:1fr}}
+</style>
+<style>
+/* new parts for the presentation order, set in the page's original type */
+.steps{align-items:start}
+.arch{position:relative;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:76px;align-items:center;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 36px 78px}
+.archlines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.acol{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.alab{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;margin-bottom:6px}
+.abox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.acol[data-side=out] .abox{background:var(--paper)}
+.abox b{display:block;font-weight:600;font-size:16px;line-height:1.3}.abox span{display:block;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.ahub{position:relative;z-index:1;background:#fff;border:2px solid var(--blue-deep);border-top-width:6px;border-radius:16px;padding:20px 18px;box-shadow:0 18px 50px rgba(26,106,136,.16)}
+.apanel{text-align:center}
+.apanel small{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.apanel h3{font-size:31px;color:var(--fg);margin:6px 0 12px}
+.apanel ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
+.apanel li{background:var(--card);color:var(--blue-deep);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px;line-height:1.3}
+.apass{text-align:center;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-deep);padding:13px 0;margin:16px 0;border-top:1px dashed #b9c6c8;border-bottom:1px dashed #b9c6c8}
+.acards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.acards div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;color:var(--mute);font-size:15.5px}
+.acards b{display:block;color:var(--fg);font:500 25px/1.14 var(--display);margin-bottom:8px}
+@media(max-width:900px){.arch{grid-template-columns:1fr;gap:26px;padding:22px}.archlines{display:none}.acards{grid-template-columns:1fr}}
+nav ul{gap:22px;align-items:center}
+.navbtn{border:1.5px solid var(--blue);border-radius:999px;padding:7px 14px;color:#fff!important;font-weight:600;white-space:nowrap}
+.navbtn:hover{background:var(--blue);color:#06222c!important}
+.journey{list-style:none;padding:0;margin-top:72px;display:grid;grid-template-columns:repeat(6,1fr)}
+.journey li{position:relative;padding:42px 18px 0 0}
+.journey i{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--acc);background:var(--bg)}
+.journey li::after{content:"";position:absolute;top:12px;left:26px;right:0;height:2px;background:var(--acc)}
+.journey li:last-child::after{display:none}
+.journey .lost i{border-color:#3d5a67}.journey .lost::after{background:#2f4a56}
+.journey .brk::after{height:0;background:none;border-top:2px dashed var(--amber)}
+.journey .flag{position:absolute;top:-24px;left:34px;white-space:nowrap;font-style:normal;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.journey b{display:block;font:500 24px/1.12 var(--display)}.journey span.d{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+.journey .lost b{color:var(--mute)}
+.cons{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.cons div{border-top:2px solid var(--acc);padding-top:16px;font:500 28px/1.14 var(--display)}
+details.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px}
+details.more+details.more{margin-top:0;border-top:0}
+details.more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font:500 27px/1.2 var(--display)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";color:var(--acc);font-weight:400;font-size:26px;line-height:.8}
+details.more[open] summary::after{content:"\2212"}
+details.more .in{padding:4px 0 48px}
+details.more .in>.sub2:first-child{margin-top:12px} details.more .sub2{margin-top:52px}
+details.more .routes{margin-top:26px} details.more .breaks{margin-top:26px}
+.list2{columns:2;column-gap:60px;padding:0;margin-top:40px;list-style:none;counter-reset:q}
+.list2 li{break-inside:avoid;border-top:1px solid var(--line);padding:15px 0;font-size:18px;line-height:1.4}
+ol.list2 li{counter-increment:q;padding-left:40px;position:relative}
+ol.list2 li::before{content:counter(q);position:absolute;left:0;top:11px;font:500 27px/1.2 var(--display);color:var(--acc)}
+.list2 small{display:block;color:var(--mute);font-size:14.5px;margin-top:3px}
+.stat{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:44px}
+.stat div{border-top:2px solid var(--line);padding-top:14px;color:var(--mute);font-size:15px;line-height:1.35}
+.stat b{display:block;font:500 54px/1 var(--display);color:var(--fg);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.stat .u{border-top-style:dashed;border-top-color:var(--amber)}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;counter-reset:c}
+.chain div{border:1px solid var(--line);border-radius:12px;padding:18px 20px;color:var(--mute);font-size:15.5px;counter-increment:c}
+.chain b{display:block;color:var(--fg);font:500 25px/1.12 var(--display);margin-bottom:6px}.chain b::before{content:counter(c) ". ";color:var(--acc)}
+.hold{border-left:2px solid var(--amber);padding:2px 0 2px 20px;margin-top:30px;color:var(--mute);max-width:70ch}.hold b{color:var(--fg);font-weight:600}
+.btn.big{padding:18px 32px;font-size:19px}
+.wf{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px}
+.wf div{border-top:2px solid var(--acc);padding-top:12px;color:var(--mute);font-size:15px}.wf b{display:block;color:var(--fg);font:500 26px/1.1 var(--display);margin-bottom:5px}
+@media(max-width:900px){.journey{grid-template-columns:1fr;gap:18px;margin-top:40px}.journey li{padding:2px 0 0 40px}.journey li::after,.journey .flag{display:none}
+  .cons,.stat,.chain,.wf{grid-template-columns:1fr}.list2{columns:1}}
+</style>
+<div id="bar"></div>
+<nav><div class="wrap">
+  <div class="brand"><i></i>Closing the Loop</div>
+  <ul>
+    <li><a href="#problem">The problem</a></li><li><a href="#system">How it works</a></li><li><a href="#example">Example</a></li>
+    <li><a href="#agency">For an agency</a></li><li><a href="#next">Next step</a></li>
+    <li><a class="navbtn" href="https://www.onehungrymind.com/groups/action-factory/closing-the-loop-software-demo.html#home" target="_blank" rel="noopener">Open the demo</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero dark"><div class="wrap">
+  <div>
+    <div class="eye">01 · A working concept</div>
+    <h1>What if marketing decisions were informed by <em>actual sales outcomes?</em></h1>
+    <p class="sub">Closing the Loop shows what is working, what is not and where the next opportunity is. Action Factory helps act on it.</p>
+    <p class="lede">Closing the Loop connects marketing activity to what happened afterward: the quote, the order and the revenue. Action Factory turns an approved decision into campaigns and assets. Both are meant to work alongside the CRM, ERP and other systems a manufacturer already uses.</p>
+    <div class="cta"><a class="btn" href="#problem">Where the loop breaks</a><a class="btn o" href="#demo">Go to the demo</a></div>
+    <div class="proof">
+      <div><b>What this is</b>A working concept with a clickable demo. It is not a finished product.</div>
+      <div><b>Two parts</b>Closing the Loop helps decide what the strategy should be. Action Factory carries it out.</div>
+      <div><b>What we are asking for</b>Your feedback, and two or three real workflows to build and test against.</div>
+    </div>
+  </div>
+  <svg class="ring" viewBox="0 0 520 520" role="img" aria-label="A ring of six records: spend, inquiry, referral, quote, order and invoice. The link between referral and quote is broken.">
+    <circle cx="260" cy="260" r="232" fill="none" stroke="#1d2f38" stroke-dasharray="2 7"/>
+    <path d="M260,90 A170,170 0 0 1 407.2,345" fill="none" stroke="#56b6d6" stroke-width="2.5"/>
+    <path d="M260,430 A170,170 0 0 1 112.8,175 A170,170 0 0 1 260,90" fill="none" stroke="#2f5566" stroke-width="2.5"/>
+    <path class="gap" d="M407.2,345 A170,170 0 0 1 260,430" fill="none" stroke="#d8a546" stroke-width="2.5" stroke-dasharray="5 9"/>
+    <circle class="dot" r="6" fill="#fff"><animateMotion dur="4.2s" repeatCount="indefinite" path="M260,90 A170,170 0 0 1 407.2,345"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.82;1" dur="4.2s" repeatCount="indefinite"/></circle>
+    <g fill="#0c1519" stroke="#56b6d6" stroke-width="2.5"><circle cx="260" cy="90" r="9"/><circle cx="407.2" cy="175" r="9"/><circle cx="407.2" cy="345" r="9"/></g>
+    <g fill="#0c1519" stroke="#2f5566" stroke-width="2.5"><circle cx="260" cy="430" r="9"/><circle cx="112.8" cy="345" r="9"/><circle cx="112.8" cy="175" r="9"/></g>
+    <text x="260" y="66" text-anchor="middle">Spend</text><text x="426" y="170">Inquiry</text><text x="426" y="358">Referral</text>
+    <text x="260" y="462" text-anchor="middle">Quote</text><text x="94" y="358" text-anchor="end">Order</text><text x="94" y="170" text-anchor="end">Invoice</text>
+    <text class="gapl" x="352" y="428">LINK IS LOST HERE</text>
+    <text class="c" x="260" y="252" text-anchor="middle">Which spending</text><text class="c" x="260" y="284" text-anchor="middle">led to a sale?</text>
+  </svg>
+</div></header>
+
+<section class="light" id="scene1"><div class="wrap">
+  <p class="big" id="reveal">A manufacturer spends money on advertising, trade shows and dealer support. That spending produces inquiries. Most are passed to a dealer, a distributor or a sales rep. After that, the manufacturer usually does not learn what happened. When next quarter's budget is due, nobody can say which spending led to a sale.</p>
+</div></section>
+
+<section class="dark" id="problem"><div class="wrap">
+  <div class="eye">02 · Where the loop breaks</div>
+  <h2>The record of an opportunity is lost <em>when it changes hands.</em></h2>
+  <p class="lede">The information usually exists. It sits with different companies and in different systems, and it is rarely connected around the same opportunity.</p>
+  <ol class="journey" aria-label="The path from marketing activity to revenue. Visibility is lost after the handoff.">
+    <li><i></i><b>Marketing activity</b><span class="d">Campaign, event or dealer program</span></li>
+    <li><i></i><b>Inquiry</b><span class="d">A buyer responds</span></li>
+    <li class="brk"><i></i><em class="flag">Visibility is lost here</em><b>Sales or dealer handoff</b><span class="d">The opportunity is passed on</span></li>
+    <li class="lost"><i></i><b>Quote</b><span class="d">Known to the dealer</span></li>
+    <li class="lost"><i></i><b>Order</b><span class="d">Known to the dealer and to finance</span></li>
+    <li class="lost"><i></i><b>Revenue</b><span class="d">Known to finance</span></li>
+  </ol>
+  <div class="cons">
+    <div>Marketing budgets are difficult to justify.</div>
+    <div>Sales opportunities are lost, and nobody knows why.</div>
+    <div>The next campaign is planned without knowing what the last one produced.</div>
+  </div>
+  <p class="sub2">The information exists. Five different groups hold it.</p>
+  <p class="lede" style="margin-top:10px">Each group keeps its own records in its own system. No single record follows one opportunity from the first inquiry to the final invoice.</p>
+  <div class="tangle" id="tangle">
+    <canvas aria-hidden="true"></canvas>
+    <div class="col"><h3>Marketing</h3><span class="chip">ad spend</span><span class="chip">campaigns</span><span class="chip">trade shows</span><span class="chip">inquiries</span></div>
+    <div class="col"><h3>Sales</h3><span class="chip">projects</span><span class="chip">architect specs</span><span class="chip">qualification</span><span class="chip">bid dates</span></div>
+    <div class="col"><h3>Dealer</h3><span class="chip">referrals</span><span class="chip">follow-up</span><span class="chip">quotes</span><span class="chip">substitutions</span></div>
+    <div class="col"><h3>Finance</h3><span class="chip">orders</span><span class="chip">invoices</span><span class="chip">credits</span><span class="chip">margin</span></div>
+    <div class="col"><h3>Operations</h3><span class="chip">stock on hand</span><span class="chip">lead times</span><span class="chip">capacity</span><span class="chip">deliveries</span></div>
+  </div>
+  <button class="replay" id="replay" type="button">Replay the animation</button>
+  <details class="more"><summary>Supporting detail: the three sales routes, and the six points where information is lost</summary><div class="in">
+  <p class="sub2">A sale happens in one of three ways. Each has a different gap in the records.</p>
+  <div class="routes">
+    <div class="route"><h3>Direct sale</h3><ol><li>Inquiry</li><li>Manufacturer qualifies and quotes</li><li>Customer orders</li><li>Fulfillment and invoice</li></ol><p class="gapn"><b>What the manufacturer cannot see</b>Marketing, sales, order and financial records may never be connected.</p></div>
+    <div class="route"><h3>Dealer sale</h3><ol><li>Manufacturer inquiry</li><li>Referral to a dealer</li><li>Follow-up and quote</li><li>Order or loss</li></ol><p class="gapn"><b>What the manufacturer cannot see</b>Partner activity and outcomes stay outside the manufacturer's records.</p></div>
+    <div class="route"><h3>Specification-led sale</h3><ol><li>Architect engagement</li><li>Product specification</li><li>Builder sourcing</li><li>Purchase through a dealer</li></ol><p class="gapn"><b>What the manufacturer cannot see</b>Different people, companies and purchases are never linked to the same project.</p></div>
+  </div>
+  <p class="sub2">The six points where information is lost</p>
+  <ol class="breaks">
+    <li><b>Lead receipt and follow-up</b><span>Did the dealer receive the lead? Who owned it? Did anyone reach the buyer?</span></li>
+    <li><b>Qualification</b><span>What is being built, in what quantity, on what timing? Is the project funded?</span></li>
+    <li><b>Quotes and product selection</b><span>Was the product quoted, changed or substituted for a competitor's?</span></li>
+    <li><b>Sales outcome</b><span>Won, lost, delayed or cancelled, and for what recorded reason?</span></li>
+    <li><b>Partner marketing</b><span>Did the dealer use the campaign materials or run a local promotion?</span></li>
+    <li><b>Inventory and fulfillment</b><span>Did a stockout or lead time decide the sale before marketing could?</span></li>
+  </ol>
+  <p class="note" style="margin-top:26px">The dealer or distributor often knows exactly what happened. The information is not shared back to the manufacturer. A missing answer does not mean the sale was lost, so the two are recorded separately.</p>
+  </div></details>
+</div></section>
+
+<section class="light" id="system"><div class="wrap">
+  <div class="eye">03 · How it works</div>
+  <h2>Closing the Loop helps decide what the strategy should be. <em>Action Factory carries it out.</em></h2>
+  <p class="lede">Most marketing automation platforms help you execute a strategy you have already developed. This starts one step earlier, with the evidence for what that strategy should be.</p>
+  <div class="split">
+    <div class="half"><div class="who">Coffey &amp; Co.</div><h3>Closing the Loop</h3>
+      <p>The analysis and decision component. It brings together information from marketing, sales, dealers, finance and operations to show what is happening and to recommend what should happen next.</p>
+      <ul><li>Separates direct, dealer and specification-led sales</li><li>Follows one opportunity across companies and systems</li><li>Marks each conclusion as documented, inferred or missing</li><li>Ends in a recommendation a sponsor can approve or decline</li></ul></div>
+    <div class="half"><div class="who">Lukas Ruebbelke · Presolved</div><h3>Action Factory</h3>
+      <p>The execution component. It turns an approved decision into marketing activities, assets and repeatable workflows, working alongside the systems a manufacturer already has.</p>
+      <ul><li>Campaign variations by region and audience</li><li>Brand-consistent landing pages and forms</li><li>Follow-up sequences and dealer handoffs</li><li>Approved brand rules and product facts behind every draft</li><li>Human approval before anything is released</li></ul></div>
+  </div>
+  <p class="sub2">How the parts connect</p>
+  <p class="lede" style="margin-top:10px">Existing systems stay where they are and supply the records. Closing the Loop turns those records into a recommendation. Action Factory builds what a person approves. What happens next comes back as new records.</p>
+  <div class="arch" id="arch">
+    <svg class="archlines" aria-hidden="true"></svg>
+    <div class="acol" data-side="in">
+      <div class="alab">Existing systems · read only</div>
+      <div class="abox"><b>Marketing and ad platforms</b><span>Spend, campaigns, inquiries</span></div>
+      <div class="abox"><b>CRM</b><span>Leads, contacts, quotes</span></div>
+      <div class="abox"><b>Dealers and distributors</b><span>Contact, quote and outcome updates</span></div>
+      <div class="abox"><b>Finance and ERP</b><span>Orders, invoices, credits, costs</span></div>
+      <div class="abox"><b>Operations</b><span>Stock, production, ship dates</span></div>
+    </div>
+    <div class="ahub">
+      <div class="apanel" id="hubL"><small>Analysis and decision</small><h3>Closing the Loop</h3>
+        <ul><li>Connects records around one opportunity</li><li>Rates each link: documented, inferred, missing</li><li>Recommends an action</li><li>Records the decision</li></ul></div>
+      <div class="apass">Approved decision ↓</div>
+      <div class="apanel" id="hubA"><small>Execution</small><h3>Action Factory</h3>
+        <ul><li>Campaign builder</li><li>Landing pages and forms</li><li>Follow-up flows</li><li>Brand rules and product facts</li><li>Approvals</li></ul></div>
+    </div>
+    <div class="acol" data-side="out">
+      <div class="alab">What comes out</div>
+      <div class="abox"><b>A recommendation</b><span>With its reason, its checks and its unknowns</span></div>
+      <div class="abox"><b>Campaigns</b><span>Adapted by region and audience</span></div>
+      <div class="abox"><b>Landing pages and forms</b><span>Released through the agency's channels</span></div>
+      <div class="abox"><b>Follow-up sequences</b><span>Emails that ask for what is missing</span></div>
+      <div class="abox"><b>Dealer handoffs</b><span>Referrals with the details already collected</span></div>
+    </div>
+  </div>
+  <div class="acards">
+    <div><b>Existing systems stay in place.</b>Records are read from the CRM, the ERP and the other systems a manufacturer already uses. Nothing is replaced, and a first pass can run on exports.</div>
+    <div><b>One part decides. The other executes.</b>An approved decision is what passes from Closing the Loop to Action Factory. Nothing is built until a person approves it.</div>
+    <div><b>The agency and the client stay in control.</b>People approve the strategy, the product claims and the release. Finished work goes out through the channels the agency already uses.</div>
+  </div>
+  <p class="sub2">One continuous process, in five steps</p>
+  <div class="steps" role="tablist" id="steps">
+    <button class="step" role="tab" aria-selected="true"><i></i><small>1 · CLOSING THE LOOP</small><b>Connect the available information</b></button>
+    <button class="step" role="tab" aria-selected="false"><i></i><small>2 · CLOSING THE LOOP</small><b>Identify problems and opportunities</b></button>
+    <button class="step" role="tab" aria-selected="false"><i></i><small>3 · CLOSING THE LOOP</small><b>Recommend the appropriate action</b></button>
+    <button class="step" role="tab" aria-selected="false"><i></i><small>4 · ACTION FACTORY</small><b>Execute the approved action</b></button>
+    <button class="step" role="tab" aria-selected="false"><i></i><small>5 · CLOSING THE LOOP</small><b>Measure the outcome and repeat</b></button>
+  </div>
+  <dl class="panel" id="panel">
+    <div><dt>What happens</dt><dd></dd></div>
+    <div><dt>What informs it</dt><dd></dd></div>
+    <div><dt>Who is responsible</dt><dd></dd></div>
+  </dl>
+  <p class="back">↺ Step 5 feeds step 1. Select a step to see what happens, what informs it and who is responsible.</p>
+  <p class="hold" style="border-color:var(--acc)"><b>Not every recommendation is more marketing.</b> Sometimes the right action is to improve sales follow-up, resolve an inventory problem or find out why a product is losing specifications.</p>
+</div></section>
+
+<section class="dark" id="example"><div class="wrap">
+  <div class="eye">04 · One practical example</div>
+  <h2>For Northfold Decking, more advertising <em>would not have fixed the real problem.</em></h2>
+  <p class="lede">Northfold Decking Co. is the fictional manufacturer in the software demo. It ran one decking campaign and has to decide whether to spend more next quarter. <span class="tag a" style="margin-left:6px">Fictional figures</span></p>
+  <div class="stat">
+    <div><b>$4,800</b>spent on the decking campaign</div>
+    <div><b>8</b>qualified projects identified</div>
+    <div><b>3</b>reached a quote</div>
+    <div><b>4</b>stalled because project details were not collected</div>
+    <div class="u"><b>1</b>outcome unknown</div>
+  </div>
+  <p class="sub2">One of the eight projects can be followed from the inquiry to the invoice.</p>
+  <div class="trail">
+    <div><small>Marketing</small><p>A contractor requests the decking guide and names the project.</p><code>Inquiry L-019 · Project P-103</code></div>
+    <div><small>Dealer</small><p>The dealer quotes the same job and the specified decking.</p><code>Quote Q-422 · $13,900</code></div>
+    <div><small>Manufacturer</small><p>The order cites that quote. Finance checks the invoice.</p><code>INV-117 · $12,000 less $600 credit</code></div>
+    <div><small>Documented net sales</small><div class="n">$11,400</div><p style="margin-top:10px;font-size:15px">One inquiry, traced to one sale.</p></div>
+  </div>
+  <div class="fin">
+    <div><b>$11,400</b><span>Net sales</span></div><div><b>$3,900</b><span>Gross profit</span></div><div><b>$8,000</b><span>Cash collected</span></div>
+    <div class="x"><b>$8,400</b><span>A separate stocking order for the same decking. No record links it to this job, so it stays unattributed.</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">Documented means records link this sale to the inquiry. It is not proof that the campaign caused the sale. Documented, inferred and unattributed sales are always reported separately.</p>
+
+  <p class="sub2">The finding: four of eight projects stalled for the same reason.</p>
+  <p class="lede" style="margin-top:10px">The dealer could not quote because the contractor had not supplied a job size or a bid date. The first finding below is Northfold's. The others show how a different finding would lead to a different action.</p>
+  <div class="ev">
+    <div class="list" id="evList"></div>
+    <div class="verdict" aria-live="polite"><span class="tag b" id="evT"></span><div class="v" id="evV"></div><p id="evP"></p><p id="evO"></p><div class="eight" id="evE" aria-hidden="true"></div><p class="note" id="evN" style="margin-top:10px"></p></div>
+  </div>
+
+  <p class="sub2">The finding becomes a campaign: the Spec &amp; Quote Kit.</p>
+  <div class="chain">
+    <div><b>Landing page</b>Explains what a dealer needs in order to price a deck.</div>
+    <div><b>Qualification form</b>Collects the project location, deck area, bid date and delivery window.</div>
+    <div><b>Follow-up sequence</b>Asks for any missing details and offers an introduction to the dealer.</div>
+    <div><b>Dealer handoff</b>Sends the dealer a referral with those details already collected.</div>
+  </div>
+  <p class="hold" style="border-color:var(--acc)"><b>How the result would be judged.</b> One measure is agreed before release: the share of qualified projects that reach a quote within 21 days. The starting point is 3 of 8. Orders and revenue are added later, as finance confirms them. The software demo follows this same example.</p>
+</div></section>
+
+<section class="dark" id="engine" style="border-top:1px solid #1c2b33"><div class="wrap">
+  <div class="eye">05 · Why this is not generic AI content</div>
+  <h2>A content generator starts with a prompt. <em>Action Factory starts with an approved decision.</em></h2>
+  <p class="lede">The value is not producing content faster. It is producing marketing work that is informed by business evidence, an approved strategy and verified product information.</p>
+  <div class="two">
+    <div><h3>A conventional content generator starts with</h3><p>A prompt. The result depends on what the person typing happens to know and include.</p></div>
+    <div><h3>Action Factory is intended to start with</h3><p>A business objective, commercial evidence, an approved strategy, customer context, brand standards, verified product information and a defined workflow.</p></div>
+  </div>
+  <p class="sub2">The same approved campaign, adapted by region and audience.</p>
+  <p class="lede" style="margin-top:10px">Region and audience are settings. The strategy, the brand rules and the product facts stay the same in every version. Try it below.</p>
+  <div class="demo">
+    <div class="ctl">
+      <h4>Region</h4><div class="seg" id="segR"></div>
+      <h4>Audience</h4><div class="seg" id="segA"></div>
+      <div class="count">12<small>pages from one approved template: four regions by three audiences.</small></div>
+    </div>
+    <div>
+      <div class="page" aria-live="polite">
+        <div class="chrome"><i></i><i></i><i></i><span id="pUrl"></span></div>
+        <div class="in"><div class="k" id="pK"></div><h4 id="pH"></h4><p id="pP"></p><span class="go" id="pC"></span>
+          <div class="ft"><div><b>Lead magnet</b><span id="pM"></span></div><div><b>What the system records next</b><span id="pF"></span></div></div></div>
+      </div>
+      <p class="note" style="margin-top:14px">Illustrative copy for Northfold Decking Co., a fictional company. It is not output from Action Factory. The client verifies every product claim before release.</p>
+    </div>
+  </div>
+
+  <p class="sub2">People approve the messaging, the product claims and the release.</p>
+  <div class="guard" style="margin-top:28px">
+    <div><b>AI suggests.</b>It links records, summarizes evidence and drafts from approved sources.</div>
+    <div><b>A reviewer verifies.</b>Every link is marked documented, inferred or missing.</div>
+    <div><b>Finance owns the figures.</b>No reported amount stands until it matches the books.</div>
+    <div><b>People authorize.</b>The sponsor approves spend. The agency or marketing team controls release.</div>
+  </div>
+  <p class="hold"><b>An example from the demo.</b> A statement about a 30-year warranty is not in the approved product facts. It is flagged on the draft, and release is blocked until the manufacturer confirms it or it is removed.</p>
+  <p class="note" style="margin-top:22px;max-width:70ch">Controlling the inputs does not replace creative judgment, and it does not guarantee good marketing. The agency keeps control of strategy, creative direction and approval.</p>
+</div></section>
+
+<section class="light" id="agency"><div class="wrap">
+  <div class="eye">06 · What this means for an agency</div>
+  <h2>This is meant to help an agency deliver more value to its clients, <em>not to replace the agency.</em></h2>
+  <p class="lede">The agency keeps the client relationship, the strategy and the creative direction. The system supplies the evidence and takes on repeated production work.</p>
+  <ul class="list2">
+    <li>Make better-informed strategic recommendations.</li>
+    <li>Show commercial value beyond impressions, clicks and form submissions.</li>
+    <li>Reduce repetitive campaign production work.</li>
+    <li>Serve more dealer markets with locally relevant campaigns.</li>
+    <li>Run and evaluate more targeted marketing tests.</li>
+    <li>Spend more time on strategy and creative direction, and less on manual production and coordination.</li>
+  </ul>
+  <p class="sub2">An illustration: one manufacturer, hundreds of dealer markets.</p>
+  <p class="lede" style="margin-top:10px">A national window manufacturer with more than 300 exclusive dealers once asked its agency how to help each dealer market faster and better. The comparison below shows how that work could differ. It is an illustrative scenario, not a product result.</p>
+  <div class="vs">
+    <div class="hd"><i>A</i><div><b>Produced market by market</b><span>Each dealer market is its own job</span></div></div><div class="sp"></div>
+    <div class="hd y"><i>B</i><div><b>Produced from one approved campaign</b><span>Variations are generated, then reviewed</span></div></div>
+    <div class="c">Each dealer market is briefed, written and built separately.</div><div class="t"><span>Produce</span></div><div class="c y">One approved campaign. Region, audience and season are settings.</div>
+    <div class="c">A change is repeated in every market's materials.</div><div class="t"><span>Revise</span></div><div class="c y">A change is made once and carried into every variation for review.</div>
+    <div class="c">Results come back as impressions, clicks and form submissions.</div><div class="t"><span>Measure</span></div><div class="c y">Results come back as contacts, quotes and documented orders.</div>
+    <div class="c">The next campaign is planned without knowing what the last one produced.</div><div class="t"><span>Next round</span></div><div class="c y">The next test starts from the results of the last one.</div>
+  </div>
+  <p class="sub2">Smaller, more targeted tests become practical.</p>
+  <div class="q2" style="margin-top:30px">
+    <div><small>The question before</small><p class="old">Do we commit $100,000 to this campaign?</p></div>
+    <div><small>The question now</small><p class="new">What is the smallest test that would show whether this opportunity is real?</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="demo"><div class="wrap">
+  <div class="eye">07 · Interactive software demonstration</div>
+  <h2>The demo follows the same decking decision, <em>from the evidence to the approved campaign.</em></h2>
+  <p class="lede">It is a clickable concept with fictional data. It illustrates one possible workflow and is not a commitment to a final interface or feature set.</p>
+  <div class="cta"><a class="btn big" href="https://www.onehungrymind.com/groups/action-factory/closing-the-loop-software-demo.html#home" target="_blank" rel="noopener">Open the interactive demo ↗</a></div>
+  <ol class="list2">
+    <li>Review campaign performance.<small>Home and Attribution</small></li>
+    <li>Examine one opportunity and the evidence behind it.<small>Projects</small></li>
+    <li>Review the recommended action.<small>Decisions: the decking advertising decision</small></li>
+    <li>See that decision become a campaign.<small>Campaigns: the Spec &amp; Quote Kit test</small></li>
+    <li>Open the landing page and the follow-up workflow.<small>Landing pages and Flows</small></li>
+    <li>See the brand, product fact and approval controls.<small>Brand and facts, and the campaign's Approvals tab</small></li>
+  </ol>
+  <p class="hold" style="border-color:var(--acc)"><b>Three moments carry the story.</b> The decision about decking advertising, the Spec &amp; Quote Kit that results from it, and the unsupported product claim that is held for approval.</p>
+</div></section>
+
+<section class="light" id="next"><div class="wrap">
+  <div class="eye">08 · The next step</div>
+  <h2>Help us define the workflows <em>this should support.</em></h2>
+  <p class="lede">We would like your team to identify the actual workflows you would use with your manufacturing clients.</p>
+  <ol class="list2">
+    <li>What information do you collect today when you develop a marketing strategy for a manufacturer?</li>
+    <li>Where does that information come from?</li>
+    <li>What work does your team perform repeatedly that could be systematized?</li>
+    <li>Where do account managers, strategists and project managers experience the most friction?</li>
+    <li>Which decisions and approvals must stay with your team?</li>
+    <li>What outputs would make this valuable enough to adopt?</li>
+    <li>Which existing client would make a meaningful first use case?</li>
+  </ol>
+  <p class="sub2">Our request: two or three representative workflows.</p>
+  <p class="lede" style="margin-top:10px">For each one, describe five things. We will use them to build a more targeted demonstration and to set the scope of a possible pilot.</p>
+  <div class="wf">
+    <div><b>Inputs</b>What you start with</div>
+    <div><b>Steps</b>What your team does</div>
+    <div><b>Decisions</b>What has to be chosen</div>
+    <div><b>Approvals</b>Who signs off</div>
+    <div><b>Expected outputs</b>What gets delivered</div>
+  </div>
+  <p class="sub2">How we could begin</p>
+  <p class="lede" style="margin-top:10px">Pricing, implementation requirements and the first product scope have not been set. A focused assessment or a narrow pilot is the likely starting point.</p>
+  <div class="acts">
+    <div class="act"><i></i><small>STAGE I <span>ENTRY POINT</span></small><h3>Assessment</h3><p>Find where marketing investment and sales opportunities are breaking down, using exports and interviews.</p>
+      <div class="chips"><span class="chip">Verified project trail</span><span class="chip">Spending plan</span><span class="chip">Follow-up plan</span><span class="chip">Evidence gaps</span></div></div>
+    <div class="act"><i></i><small>STAGE II</small><h3>Implementation</h3><p>Connect the information that proved useful and run one approved test.</p>
+      <div class="chips"><span class="chip">Source connections</span><span class="chip">One approved test</span><span class="chip">Landing page and guide</span><span class="chip">Dealer handoff</span></div></div>
+    <div class="act"><i></i><small>STAGE III</small><h3>Ongoing work</h3><p>Repeat the review as decisions recur, and produce and evaluate campaigns.</p>
+      <div class="chips"><span class="chip">Recurring review</span><span class="chip">Campaign production</span><span class="chip">Outcome tracking</span><span class="chip">Partner views</span></div></div>
+  </div>
+  <div class="scope">
+    <div><h3>A first pilot would cover one of each</h3><p>A narrow scope makes a pilot possible to finish. Tying it to a real spending decision makes the result useful.</p></div>
+    <div class="ones"><div><b>1</b>product</div><div><b>1</b>campaign</div><div><b>1</b>region</div><div><b>1</b>dealer route</div><div><b>1</b>real spending decision</div></div>
+  </div>
+</div></section>
+
+<section class="dark" id="appendix"><div class="wrap">
+  <div class="eye">Appendix</div>
+  <h2>Supporting detail</h2>
+  <p class="lede">Open a topic if it comes up in discussion.</p>
+  <details class="more"><summary>What is demonstrated today, and what is still proposed</summary><div class="in">
+  <div class="ledger">
+    <div><h3>Established</h3><ul><li>The problem, confirmed in conversations with manufacturer marketing leaders, each of whom reconciles this by hand.</li><li>A method that can run on exports and interviews, before any software.</li><li>Action Factory tools that produce decks and role-specific lead pages in demonstration.</li><li>A candidate manufacturer open to a first test.</li></ul></div>
+    <div class="o"><h3>Still to prove</h3><ul><li>Dealers and distributors will share outcomes, and what they receive in return.</li><li>Each connection to client systems such as CRM, accounting and order tracking.</li><li>Live publishing and writing results back into existing tools.</li><li>Pricing, staffing, rollout and the first client's commitment.</li></ul></div>
+  </div>
+  <p class="sub2">Action Factory's individual tools</p>
+  <p class="lede" style="margin-top:10px">Action Factory is made up of separate tools, called stations. Each has one job.</p>
+  <div class="stations">
+    <div class="st"><div class="top"><b>Distillery</b><span class="tag a">Proposed role</span></div><span class="d">Records the decision to be made, its constraints and what the sponsor decides.</span></div>
+    <div class="st"><div class="top"><b>Funnel Factory</b><span class="tag a">Proposed role</span></div><span class="d">Collects missing records with short forms. Asks a partner only the next useful question.</span></div>
+    <div class="st"><div class="top"><b>Transpose</b><span class="tag a">Proposed role</span></div><span class="d">Turns a rep's five-sentence voice note into a structured update. No form to fill in.</span></div>
+    <div class="st"><div class="top"><b>Deck Factory</b><span class="tag b">Shown</span></div><span class="d">Assembles findings and options. Lukas built the roadmap deck with it in about 20 minutes.</span></div>
+    <div class="st"><div class="top"><b>Lead Page Station</b><span class="tag b">Shown in demo</span></div><span class="d">Drafts a page, guide and emails by role and region. Live publishing is unverified.</span></div>
+    <div class="st"><div class="top"><b>Press Factory</b><span class="tag a">Proposed role</span></div><span class="d">Prepares posts and newsletters from the same approved facts.</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">Status reflects what the team has seen so far. Client integrations, connectors and record updates still need to be validated with each manufacturer.</p>
+  </div></details>
+  <details class="more"><summary>Data: what the system needs from each source, and how results are reported</summary><div class="in">
+  <p class="sub2">What the system needs from each source</p>
+  <p class="lede" style="margin-top:10px">A first review can run on read-only exports and short interviews. Every imported record keeps its source, its date and its permitted use.</p>
+  <div class="src">
+    <div class="row hd"><span>Source</span><span>What is preserved</span><span>Why it matters</span></div>
+    <div class="row"><b>Marketing and agency</b><span>Activity, dates, region, audience, spend, inquiry reference</span><span>Traces a response to the activity and counts spend once per campaign.</span></div>
+    <div class="row"><b>Sales</b><span>Project, parties and roles, qualification, specified product, revisions</span><span>Groups contacts by job and records who chose, priced, bought or replaced a product.</span></div>
+    <div class="row"><b>Dealer or distributor</b><span>Referral, contact date, quote and version, status, reason</span><span>Separates an unanswered request from a missed contact or a lost job.</span></div>
+    <div class="row"><b>Finance</b><span>Order line, bill-to account, quote reference, credits, costs, applied cash</span><span>Verifies the purchasing party and the net amount.</span></div>
+    <div class="row"><b>Operations</b><span>Stock on hand, committed dates, capacity, shipment status</span><span>Confirms the business can serve the demand it proposes to create.</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">Candidate systems include HubSpot for leads and quotes, Sage for orders and invoices, and Monday or Nodal for status and stock. Each connection is validated with the client before it is relied on.</p>
+  <p class="sub2">How each connection between records is rated</p>
+  <div class="grades">
+    <div><b>Documented</b><span>A source reference or an explicit partner confirmation supports the connection. Finance still verifies any reported amount.</span></div>
+    <div><b>Inferred</b><span>A plausible match on dates, names or locations. It is kept separate, with the reviewer's reason and what would confirm it.</span></div>
+    <div class="u"><b>Missing or disputed</b><span>The absent link is named, along with who can settle it. Silence from a partner leaves the outcome unknown.</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">A conclusion is only as reliable as the least certain connection it depends on.</p>
+  <p class="sub2">Three rules for reporting results accurately</p>
+  <div class="rules">
+    <div><b>Report each outcome separately.</b><span>A qualified opportunity, a quote, a dealer sale and manufacturer invoiced revenue are different things. Product moving through distribution is counted once.</span></div>
+    <div><b>Revenue is not profit.</b><span>Product mix and channel costs change the appeal of similar sales. Use an agreed margin measure and name the costs in it.</span></div>
+    <div><b>Traceability is not causation.</b><span>A documented link shows the path a job took. Several activities and people may have influenced the same purchase.</span></div>
+  </div>
+  </div></details>
+  <details class="more"><summary>Commercial rationale: why a first engagement is small, and who gains what</summary><div class="in">
+  <p class="sub2">Why the first engagement is small</p>
+  <div class="why" style="margin-top:28px">
+    <div><b>Being an approved vendor makes later work easier.</b><span>Vendor registration at a large manufacturer can take a month. Once it is done, each later assignment is far easier to approve.</span></div>
+    <div><b>Existing clients are the fastest source of growth.</b><span>The first assignment demonstrates value. Later stages expand an existing relationship, which is faster than winning a new one.</span></div>
+    <div><b>The first engagement is tailored to the client.</b><span>An audit of one product, an advisory arrangement or a single test. The shape follows the client's problem.</span></div>
+    <div><b>The price is fixed, not hourly.</b><span>A fixed price rewards getting it right the first time. In the founder's earlier agency work, a comparable entry offer closed about 44% of the time, and 65% of those grew into larger engagements.</span></div>
+  </div>
+  <p class="sub2">The order in which the service would be built</p>
+  <ol class="build">
+    <li><b>First, do the work manually.</b><span>Use existing exports and interviews. Return the verified trail, the exceptions and one recommendation.</span></li>
+    <li><b>Then, demonstrate the difficult cases.</b><span>Show a corrected match, an unresolved project, a stock constraint and one authorized draft.</span></li>
+    <li><b>Finally, automate only the work that repeats.</b><span>Add connectors, partner views and campaign preparation only after the same work has repeated.</span></li>
+  </ol>
+  <p class="sub2">Finance and marketing each need something different.</p>
+  <div class="buyers">
+    <div><b>Finance needs the evidence.</b><span>The view of orders, leads and transactions is something finance can check against its own books. This addresses a common concern: that AI marketing tools could push sales of unprofitable products without anyone noticing.</span></div>
+    <div><b>Marketing needs the finished materials.</b><span>A dashboard shows data but does not say what to do with it. A finished, on-brand campaign for decking in North Carolina, ready for review, gives marketing something it can use immediately.</span></div>
+  </div>
+  <p class="sub2">What each party gets</p>
+  <div class="gets" style="margin-top:28px">
+    <div><b>The manufacturer</b><span>A marketing budget supported by evidence. Each recommendation shows the records behind it, in terms finance accepts.</span></div>
+    <div><b>The agency and marketing team</b><span>The means to serve more dealer markets. Hundreds of dealers could receive locally relevant, brand-approved campaigns informed by demand, availability and sales.</span></div>
+    <div><b>The dealer</b><span>Better-qualified referrals, local materials that fit its market and a current view of its own open jobs.</span></div>
+  </div>
+  </div></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p>A Coffey &amp; Co. working concept. Northfold Decking Co., its dealer and every figure on this page are fictional examples.</p>
+  <p>Coffey &amp; Co.</p>
+</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// nav anchors and progress
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:calm?'auto':'smooth'})}}));
+const bar=$('#bar');
+
+// scene 1 word reveal
+const s1=$('#scene1'),rv=$('#reveal');
+rv.innerHTML=rv.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');
+const words=$$('#reveal .w'); if(!calm)s1.classList.add('js');
+function onScroll(){
+  const h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  const r=rv.getBoundingClientRect(),vh=innerHeight; const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+  const n=Math.round(p*words.length); words.forEach((w,i)=>w.classList.toggle('on',i<n));
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// soft reveals, from a visible state
+if(!calm&&'IntersectionObserver' in window){
+  const els=$$('.two>div,.route,.half,.st,.act,.gets>div,.ledger>div,.rules>div,.why>div,.build li,.vs .c,.cons div,.stat div,.chain div,.wf div,.list2 li,.journey li');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(el=>{el.classList.add('rv');if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)}});
+}
+
+// scene 2 tangle
+const box=$('#tangle'),sec=$('#problem'),cv=box.querySelector('canvas'),chips=[...box.querySelectorAll('.chip')];
+let seed=11; const rnd=()=>(seed=seed*16807%2147483647)/2147483647; let timer;
+function scatter(){
+  if(innerWidth<900)return false;
+  sec.classList.add('messy'); chips.forEach(c=>{c.style.transition='none';c.style.transform=''});
+  const r=box.getBoundingClientRect(),pts=[];
+  chips.forEach(c=>{const b=c.getBoundingClientRect();
+    const tx=rnd()*(r.width-b.width)-(b.left-r.left), ty=rnd()*(r.height-b.height)-(b.top-r.top);
+    c.style.transform='translate('+tx+'px,'+ty+'px)'; pts.push([b.left-r.left+tx+b.width/2,b.top-r.top+ty+b.height/2])});
+  const d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; const g=cv.getContext('2d'); g.scale(d,d);
+  g.strokeStyle='rgba(86,182,214,.34)'; g.lineWidth=1;
+  pts.forEach((p,i)=>{for(let k=0;k<2;k++){const q=pts[Math.floor(rnd()*pts.length)];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}});
+  cv.style.opacity=1; return true;
+}
+function sort(){sec.classList.remove('messy');chips.forEach((c,i)=>{c.style.transition='transform 1.3s cubic-bezier(.2,.7,.1,1) '+(i*22)+'ms';c.style.transform=''});cv.style.opacity=0}
+function play(d){clearTimeout(timer); if(scatter())timer=setTimeout(sort,d)}
+if(calm){$('#replay').hidden=true}else{
+  const start=()=>{ if(!scatter())return;
+    new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){timer=setTimeout(sort,1700);o.disconnect()}},{threshold:.55}).observe(box) };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+  $('#replay').addEventListener('click',()=>play(1700));
+  addEventListener('resize',()=>{clearTimeout(timer);sort()});
+}
+
+// the five steps
+const S=[
+ ['Available records are read from the systems a manufacturer already uses. Nothing is replaced, and a first pass can run on exports.','Marketing spend and inquiries, sales activity, dealer quotes and outcomes, orders and invoices, and inventory.','The manufacturer approves each source. Dealers share outcomes on their own referrals.'],
+ ['Records are grouped around the same opportunity, so each one can be followed from inquiry to outcome.','Customer profiles, geographic markets, product demand, sales performance, dealer activity, inventory and profitability.','An analyst checks the connections. A person reviews any match that is uncertain.'],
+ ['One action is recommended, with its reason and with what the records do not show. It may be a campaign, a fix to sales follow-up, an inventory problem to resolve or a lost specification to investigate.','The findings, the client\'s commercial objectives and brand positioning, and checks on stock, dealer capacity and margin.','The client sponsor approves, declines or asks for more evidence. The agency shapes the strategy.'],
+ ['The approved decision becomes a campaign: pages, forms, follow-up sequences and dealer handoffs, adapted by region and audience.','The approved strategy, the brand standards and the verified product information.','The agency directs the creative work and approves it. The manufacturer verifies product claims.'],
+ ['Results are compared with the starting point, using the measure agreed before release.','New inquiries, quotes, orders and revenue, traced in the same way as before.','The sponsor decides whether to continue, change or stop. That decision starts the next cycle.']];
+const tabs=$$('#steps .step'),dds=$$('#panel dd');
+function step(i){tabs.forEach((x,j)=>x.setAttribute('aria-selected',j===i));dds.forEach((d,k)=>d.textContent=S[i][k])}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>step(i))); step(0);
+
+// architecture diagram: connector lines
+const arch=$('#arch');
+if(arch){const svg=arch.querySelector('svg');
+  function draw(){
+    if(innerWidth<=900){svg.innerHTML='';return}
+    const A=arch.getBoundingClientRect(),rc=e=>{const b=e.getBoundingClientRect();return{l:b.left-A.left,r:b.right-A.left,t:b.top-A.top,b:b.bottom-A.top,cx:b.left-A.left+b.width/2,cy:b.top-A.top+b.height/2}};
+    const hub=rc(arch.querySelector('.ahub')),pl=rc($('#hubL')),pa=rc($('#hubA'));
+    const ins=[...arch.querySelectorAll('[data-side=in] .abox')].map(rc),outs=[...arch.querySelectorAll('[data-side=out] .abox')].map(rc);
+    const cur=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return '<path d="M'+x1+' '+y1+'C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2+'" marker-end="url(#ah)"/>'};
+    let d='';
+    ins.forEach((b,i)=>{d+=cur(b.r,b.cy,hub.l-4,pl.t+(pl.b-pl.t)*(i+1)/(ins.length+1))});
+    outs.forEach((b,i)=>{const y=i===0?pl.cy:pa.t+(pa.b-pa.t)*i/outs.length;d+=cur(hub.r,y,b.l-4,b.cy)});
+    const o=outs.at(-1),n=ins.at(-1),yb=Math.max(hub.b,o.b,n.b)+26,q=12;
+    d+='<path stroke-dasharray="5 6" d="M'+o.cx+' '+o.b+'V'+(yb-q)+'Q'+o.cx+' '+yb+' '+(o.cx-q)+' '+yb+'H'+(n.cx+q)+'Q'+n.cx+' '+yb+' '+n.cx+' '+(yb-q)+'V'+(n.b+4)+'" marker-end="url(#ah)"/>';
+    svg.setAttribute('viewBox','0 0 '+A.width+' '+A.height);
+    svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa5ad"/></marker></defs><g fill="none" stroke="#9fb3ba" stroke-width="1.5">'+d+'</g><text x="'+(hub.l+hub.r)/2+'" y="'+(yb+20)+'" text-anchor="middle" font-family="Hanken Grotesk,Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#59696f">RESPONSES, QUOTES AND ORDERS RETURN AS NEW RECORDS</text>';
+  }
+  draw();addEventListener('resize',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+}
+
+// one campaign, adapted by region and audience
+const R={ 'Virginia':['Fall deck season in central Virginia','Made for humid summers and freeze-thaw winters.','va'],
+          'North Carolina':['Spring deck season in the Carolinas','Made for humid summers and a short spring build window.','nc'],
+          'Florida':['Storm season on the Gulf coast','Specified for coastal wind, salt air and storm season.','fl'],
+          'Arizona':['Before the summer heat','Keeps its color through a 110-degree afternoon.','az'] };
+const A={ 'Contractor':['Price your next deck in one conversation.','Get the Spec & Quote Kit','Five details your dealer needs to quote this deck','Did a qualified project receive a quote?','contractor'],
+          'Architect':['Keep your decking specification through bid.','Request the specification pack','Three substitution risks to review before bid','Did the specified product survive the bid?','architect'],
+          'Dealer':['Sell the decking you already stock.','Review open jobs with your rep','Local selling kit and open-job list','Did the dealer quote the job or move existing stock?','dealer'] };
+let r='Virginia',a='Contractor';
+function seg(id,obj,get,set){const el=$(id);Object.keys(obj).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{set(k);paint()};el.appendChild(b)});
+  return()=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===get()))}
+const pr=seg('#segR',R,()=>r,v=>r=v),pa=seg('#segA',A,()=>a,v=>a=v);
+function paint(){pr();pa();const x=R[r],y=A[a];
+  $('#pUrl').textContent='northfold-decking.example/'+x[2]+'/'+y[4]; $('#pK').textContent=x[0]+' · For '+a.toLowerCase()+'s';
+  $('#pH').textContent=y[0]; $('#pP').textContent=x[1]; $('#pC').textContent=y[1]+' →'; $('#pM').textContent=y[2]+(a==='Dealer'?', '+r+' edition':''); $('#pF').textContent=y[3]}
+paint();
+
+// the finding decides the action
+const E=[
+ ['Contractors had not supplied the details the dealer needs','Test','Run a limited test','Create a Spec & Quote Kit that collects job size and bid date up front, in one dealer territory, with a spending limit and a review date.','<b>First:</b> confirm stock, dealer capacity and product margin.','Of Northfold\'s eight qualified projects, three reached a quote, four stalled on missing details and one is unreported.',[3,4,1]],
+ ['The dealer confirms nobody contacted the buyers','Fix','Do not add advertising','More advertising would send more inquiries into a handoff that is not working. Regional sales assigns a rep and confirms contact.','<b>Measure:</b> days from referral to first conversation.','Judge the campaign only after the missed inquiries have been worked.'],
+ ['The product cannot ship by the required date','Pause','Pause the promotion','Promotion would create demand the plant cannot fill on time. Operations confirms the earliest delivery date.','<b>Then:</b> sales gives the affected buyers real dates.','Inventory and production information decides this one.'],
+ ['Bids are lost to a different product','Investigate','Review the product being promoted','Examine lost bids, substitutions and regional fit with sales before spending more.','<b>Risk avoided:</b> a strong campaign for the wrong product in the wrong region.','Marketing data alone would not show this.'],
+ ['The dealer never reported an outcome','Ask','Ask the dealer for the outcome','Send the dealer a short form about that one referral. Give the dealer something useful in return, such as a current list of its own open jobs.','<b>Until then:</b> the outcome is recorded as unknown, not lost.','No response means the information is missing. It does not mean the sale failed.']];
+const list=$('#evList'); let cur=0;
+E.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e[0];b.onclick=()=>{cur=i;ev()};list.appendChild(b)});
+function ev(){[...list.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));const e=E[cur];
+  $('#evT').textContent=e[1];$('#evV').textContent=e[2];$('#evP').textContent=e[3];$('#evO').innerHTML=e[4];$('#evN').textContent=e[5];
+  $('#evE').innerHTML=e[6]?'<i></i>'.repeat(e[6][0])+'<i class="s"></i>'.repeat(e[6][1])+'<i class="u"></i>'.repeat(e[6][2]):''}
+ev();
+})();
+</script>
+</body>
+</html>
